@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Menu content (sections, dishes, prices) lives in src/lib/menu.ts; pages render from it. Why: one place to update the menu.
+- Page copy is in Spanish. Why: the restaurant audience is Spanish-speaking.
