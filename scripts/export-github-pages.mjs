@@ -1,9 +1,14 @@
 import { mkdir, readFile, writeFile, copyFile, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { resolve, basename } from "node:path";
 
 const output = "/tmp/github-pages-site";
 const publishedOrigin = "https://jardin-de-naranja-menu.lovable.app";
-const client = resolve("dist/client");
+// Lovable builds into dist/client; everywhere else (GitHub Actions included) Nitro uses .output/public.
+const client = ["dist/client", ".output/public"]
+  .map((dir) => resolve(dir))
+  .find((dir) => existsSync(resolve(dir, "index.html")));
+if (!client) throw new Error("No se encontró la página generada (index.html).");
 let html = await readFile(resolve(client, "index.html"), "utf8");
 if (!html.includes("Ensalada Mediterránea") || !html.includes("Bebidas")) {
   throw new Error("La exportación no contiene la carta completa.");
