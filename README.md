@@ -27,3 +27,14 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Alojar la carta en GitHub Pages
+
+1. Conecta GitHub desde Ajustes del proyecto → Git → GitHub en Lovable. Se creará un repositorio nuevo.
+2. En el repositorio de GitHub, abre Settings → Pages y selecciona **GitHub Actions** como Source.
+3. Abre Actions → Publicar carta en GitHub Pages → Run workflow y elige la rama sincronizada con Lovable.
+4. Cuando termine, el enlace aparecerá en el despliegue y en Settings → Pages.
+
+El proceso publica en cada actualización de la rama predeterminada; también se puede ejecutar manualmente en la rama sincronizada. GitHub Pages requiere un repositorio público con GitHub Free, o un plan compatible para repositorios privados. Si tu repositorio es privado, no cambies su visibilidad sin valorar que todo su código quedaría público.
+
+`bun run build:github` crea una versión estática en `/tmp/github-pages-site`: conserva la carta, estilos, fotos y enlaces a secciones, sin necesitar un servidor de aplicaciones. Las fotos se copian desde la página publicada en Lovable durante la exportación. No borres esa publicación hasta completar la primera exportación. La versión normal de Lovable no cambia.

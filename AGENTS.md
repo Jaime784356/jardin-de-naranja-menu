@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Menu content (sections, dishes, prices) lives in src/lib/menu.ts; pages render from it. Why: one place to update the menu.
 - Page copy is in Spanish. Why: the restaurant audience is Spanish-speaking.
+- GitHub Pages exports prerendered HTML without hydration and uses relative local assets; keep normal Lovable builds unchanged. Why: Pages is static hosting and repository URLs include a path prefix.
