@@ -1,3 +1,10 @@
+import entrantesImage from "@/assets/entrantes.jpg.asset.json";
+import principalesImage from "@/assets/principales.jpg.asset.json";
+import carnesImage from "@/assets/carnes.jpg.asset.json";
+import pescadosImage from "@/assets/pescados.jpg.asset.json";
+import postresImage from "@/assets/postres.jpg.asset.json";
+import bebidasImage from "@/assets/bebidas.jpg.asset.json";
+
 export type MenuItem = {
   name: string;
   price: string;
@@ -8,6 +15,7 @@ export type MenuItem = {
 export type MenuSection = {
   id: string;
   title: string;
+  image: { url: string; alt: string };
   items: MenuItem[];
   notes?: { label: string; text: string }[];
 };
@@ -16,6 +24,7 @@ export const menu: MenuSection[] = [
   {
     id: "entrantes",
     title: "Entrantes",
+    image: { url: entrantesImage.url, alt: "Croquetas, bravas y ensalada mediterránea" },
     items: [
       {
         name: "Ensalada Mediterránea",
@@ -32,12 +41,17 @@ export const menu: MenuSection[] = [
         price: "8,00 €",
         description: "Patatas doradas con nuestra salsa especial.",
       },
-      { name: "Tabla de ibéricos", price: "14,00 €", description: "Selección de embutidos curados." },
+      {
+        name: "Tabla de ibéricos",
+        price: "14,00 €",
+        description: "Selección de embutidos curados.",
+      },
     ],
   },
   {
     id: "principales",
     title: "Platos Principales",
+    image: { url: principalesImage.url, alt: "Risotto de setas y parmesano" },
     items: [
       {
         name: "Risotto de setas y parmesano",
@@ -49,7 +63,11 @@ export const menu: MenuSection[] = [
         price: "14,50 €",
         description: "Pasta con salsa cremosa, panceta y huevo.",
       },
-      { name: "Lasaña de carne", price: "14,00 €", description: "Capas de pasta con carne y bechamel." },
+      {
+        name: "Lasaña de carne",
+        price: "14,00 €",
+        description: "Capas de pasta con carne y bechamel.",
+      },
       {
         name: "Wok de verduras con pollo",
         price: "13,50 €",
@@ -70,6 +88,7 @@ export const menu: MenuSection[] = [
   {
     id: "carnes",
     title: "Carnes",
+    image: { url: carnesImage.url, alt: "Entrecot de ternera a la parrilla" },
     items: [
       {
         name: "Entrecot de ternera a la parrilla",
@@ -81,8 +100,16 @@ export const menu: MenuSection[] = [
         price: "18,50 €",
         description: "Tierna carne con una salsa afrutada.",
       },
-      { name: "Pechuga de pollo al horno", price: "15,00 €", description: "Pollo especiado y al horno." },
-      { name: "Chuletas de cordero", price: "19,50 €", description: "Tiernas y con hierbas aromáticas." },
+      {
+        name: "Pechuga de pollo al horno",
+        price: "15,00 €",
+        description: "Pollo especiado y al horno.",
+      },
+      {
+        name: "Chuletas de cordero",
+        price: "19,50 €",
+        description: "Tiernas y con hierbas aromáticas.",
+      },
       {
         name: "Carrilleras en salsa vino tinto",
         price: "17,50 €",
@@ -93,6 +120,7 @@ export const menu: MenuSection[] = [
   {
     id: "pescados",
     title: "Pescados",
+    image: { url: pescadosImage.url, alt: "Salmón al horno con salsa de naranja" },
     items: [
       {
         name: "Merluza a la plancha con verduras",
@@ -120,6 +148,7 @@ export const menu: MenuSection[] = [
   {
     id: "postres",
     title: "Postres",
+    image: { url: postresImage.url, alt: "Tarta de naranja y cheesecake" },
     items: [
       {
         name: "Tarta de naranja",
@@ -148,9 +177,14 @@ export const menu: MenuSection[] = [
   {
     id: "bebidas",
     title: "Bebidas",
+    image: { url: bebidasImage.url, alt: "Sangría con naranja y café" },
     items: [
       { name: "Agua mineral", price: "2,00 €" },
-      { name: "Refrescos", price: "2,50 €", detail: "Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Nestea" },
+      {
+        name: "Refrescos",
+        price: "2,50 €",
+        detail: "Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Nestea",
+      },
       { name: "Cervezas", price: "3,00 €", detail: "Estrella Galicia, Mahou" },
       { name: "Vino de la casa", price: "3,00 €", detail: "tinto, blanco o rosado" },
       { name: "Sangría", price: "3,50 €" },
